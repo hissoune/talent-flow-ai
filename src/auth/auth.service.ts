@@ -2,12 +2,16 @@
 import {
   BadRequestException,
   ConflictException,
+  ForbiddenException,
   Injectable,
+  UnauthorizedException,
 } from '@nestjs/common';
+import { LoginDto } from './dto/login.dto.js';
+import { User } from '../database/entities/user.entity.js';
 
 import { JwtService } from '@nestjs/jwt';
 import { QueryFailedError } from 'typeorm';
-import { hash } from 'bcrypt';
+import { compare, hash } from 'bcrypt';
 
 import { UsersService } from '../users/users.service.js';
 import type { RegisterDto } from './dto/register.dto.js';
@@ -76,4 +80,54 @@ export class AuthService {
       throw error;
     }
   }
+
+
+  
+async login(dto: LoginDto) {
+  const email = dto.email.trim().toLowerCase();
+
+  if (Buffer.byteLength(dto.password, 'utf8') > 72) {
+    throw new UnauthorizedException('Invalid email or password.');
+  }
+
+  const user = await this.usersService.findByEmailWithPasswordHash(
+    email,
+  );
+
+  if (!user || !user.passwordHash) {
+    throw new UnauthorizedException('Invalid email or password.');
+  }
+
+  const passwordMatches = await compare(
+    dto.password,
+    user.passwordHash,
+  );
+
+  if (!passwordMatches) {
+    throw new UnauthorizedException('Invalid email or password.');
+  }
+
+  if (!user.isActive) {
+    throw new ForbiddenException('This account is inactive.');
+  }
+
+  const accessToken = await this.jwtService.signAsync({
+    sub: user.id,
+    role: user.role,
+  });
+
+  return {
+    accessToken,
+    user: {
+      id: user.id,
+      firstName: user.firstName,
+      lastName: user.lastName,
+      email: user.email,
+      role: user.role,
+      isActive: user.isActive,
+      createdAt: user.createdAt,
+    },
+  };
+}
+
 }
