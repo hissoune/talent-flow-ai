@@ -1,0 +1,148 @@
+export enum UserRole {
+  RECRUITER = 'RECRUITER',
+  ADMIN = 'ADMIN',
+}
+
+export enum JobStatus {
+  DRAFT = 'DRAFT',
+  INTAKE = 'INTAKE',
+  READY = 'READY',
+  ACTIVE = 'ACTIVE',
+  COMPLETED = 'COMPLETED',
+  ARCHIVED = 'ARCHIVED',
+}
+
+export enum IntakeSessionStatus {
+  OPEN = 'OPEN',
+  READY_FOR_REVIEW = 'READY_FOR_REVIEW',
+  COMPLETED = 'COMPLETED',
+  ABANDONED = 'ABANDONED',
+}
+
+export enum IntakeMessageRole {
+  RECRUITER = 'RECRUITER',
+  ASSISTANT = 'ASSISTANT',
+  SYSTEM = 'SYSTEM',
+  TOOL = 'TOOL',
+}
+
+export enum JobBriefStatus {
+  PROPOSED = 'PROPOSED',
+  APPROVED = 'APPROVED',
+  SUPERSEDED = 'SUPERSEDED',
+  REJECTED = 'REJECTED',
+}
+
+export enum CandidateSource {
+  DEMO_SEED = 'DEMO_SEED',
+  MANUAL = 'MANUAL',
+  IMPORT = 'IMPORT',
+}
+
+export enum RecruitmentRunStatus {
+  QUEUED = 'QUEUED',
+  SOURCING = 'SOURCING',
+  SCREENING = 'SCREENING',
+  JUDGING = 'JUDGING',
+  AWAITING_REVIEW = 'AWAITING_REVIEW',
+  COMPLETED = 'COMPLETED',
+  FAILED = 'FAILED',
+  CANCELLED = 'CANCELLED',
+}
+
+export enum WorkflowStep {
+  SOURCING = 'SOURCING',
+  SCREENING = 'SCREENING',
+  JUDGING = 'JUDGING',
+}
+
+export enum WorkflowStepStatus {
+  PENDING = 'PENDING',
+  RUNNING = 'RUNNING',
+  COMPLETED = 'COMPLETED',
+  FAILED = 'FAILED',
+  SKIPPED = 'SKIPPED',
+}
+
+export enum RunCandidateStatus {
+  SOURCED = 'SOURCED',
+  SCREENING = 'SCREENING',
+  SCREENED = 'SCREENED',
+  JUDGING = 'JUDGING',
+  JUDGED = 'JUDGED',
+  REVIEW_REQUIRED = 'REVIEW_REQUIRED',
+  FAILED = 'FAILED',
+}
+
+export enum ScreeningRecommendation {
+  STRONG_MATCH = 'STRONG_MATCH',
+  POTENTIAL_MATCH = 'POTENTIAL_MATCH',
+  WEAK_MATCH = 'WEAK_MATCH',
+  INSUFFICIENT_EVIDENCE = 'INSUFFICIENT_EVIDENCE',
+}
+
+export enum CriterionType {
+  REQUIRED_SKILL = 'REQUIRED_SKILL',
+  PREFERRED_SKILL = 'PREFERRED_SKILL',
+  EXPERIENCE = 'EXPERIENCE',
+  LOCATION = 'LOCATION',
+  LANGUAGE = 'LANGUAGE',
+  OTHER = 'OTHER',
+}
+
+export enum CriterionResultStatus {
+  MATCH = 'MATCH',
+  PARTIAL_MATCH = 'PARTIAL_MATCH',
+  NOT_MET = 'NOT_MET',
+  NO_EVIDENCE = 'NO_EVIDENCE',
+  NOT_APPLICABLE = 'NOT_APPLICABLE',
+}
+
+export enum JudgeVerdict {
+  PASS = 'PASS',
+  REVISE = 'REVISE',
+  FLAG = 'FLAG',
+}
+
+export enum JudgeIssueType {
+  UNSUPPORTED_CLAIM = 'UNSUPPORTED_CLAIM',
+  CONTRADICTION = 'CONTRADICTION',
+  INCONSISTENT_SCORE = 'INCONSISTENT_SCORE',
+  MISSING_EVIDENCE = 'MISSING_EVIDENCE',
+  OTHER = 'OTHER',
+}
+
+export enum JudgeIssueSeverity {
+  LOW = 'LOW',
+  MEDIUM = 'MEDIUM',
+  HIGH = 'HIGH',
+  CRITICAL = 'CRITICAL',
+}
+
+export enum CandidateDecisionType {
+  SHORTLISTED = 'SHORTLISTED',
+  REJECTED = 'REJECTED',
+  NEEDS_FOLLOW_UP = 'NEEDS_FOLLOW_UP',
+}
+
+export enum AgentType {
+  INTAKE = 'INTAKE',
+  SOURCING = 'SOURCING',
+  SCREENING = 'SCREENING',
+  JUDGE = 'JUDGE',
+}
+
+export enum AgentExecutionStatus {
+  RUNNING = 'RUNNING',
+  COMPLETED = 'COMPLETED',
+  FAILED = 'FAILED',
+}
+
+export enum LanguageProficiency {
+  NATIVE = 'NATIVE',
+  FLUENT = 'FLUENT',
+  ADVANCED = 'ADVANCED',
+  INTERMEDIATE = 'INTERMEDIATE',
+  BASIC = 'BASIC',
+  UNKNOWN = 'UNKNOWN',
+}
