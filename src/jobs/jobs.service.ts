@@ -1,5 +1,6 @@
 
 import {
+  ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -16,6 +17,7 @@ import {
 } from '../database/entities/enums/index.js';
 
 import { CreateJobDto } from './dto/create-job.dto.js';
+import { UpdateJobDto } from './dto/update-job.dto.js';
 
 @Injectable()
 export class JobsService {
@@ -91,4 +93,45 @@ export class JobsService {
 
     return job;
   }
+
+  async updateForRecruiter(
+  jobId: string,
+  recruiterId: string,
+  dto: UpdateJobDto,
+) {
+  const job = await this.findOneForRecruiter(
+    jobId,
+    recruiterId,
+  );
+
+  if (
+    ![JobStatus.DRAFT, JobStatus.INTAKE].includes(job.status)
+  ) {
+    throw new ConflictException(
+      'This job can no longer be edited directly. Update its recruitment criteria through a new brief version.',
+    );
+  }
+
+  this.jobRepository.merge(job, dto);
+
+  return this.jobRepository.save(job);
+}
+
+async archiveForRecruiter(
+  jobId: string,
+  recruiterId: string,
+) {
+  const job = await this.findOneForRecruiter(
+    jobId,
+    recruiterId,
+  );
+
+  if (job.status === JobStatus.ARCHIVED) {
+    return job;
+  }
+
+  job.status = JobStatus.ARCHIVED;
+
+  return this.jobRepository.save(job);
+}
 }
