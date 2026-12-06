@@ -7,6 +7,7 @@ import { ConfigModule } from '@nestjs/config';
 import { AuthModule } from './auth/auth.module.js';
 import { UsersModule } from './users/users.module.js';
 import { JobsModule } from './jobs/jobs.module.js';
+import { IntakeSessionModule } from './intake-session/intake-session.module.js';
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { JobsModule } from './jobs/jobs.module.js';
     AuthModule,
     UsersModule,
     JobsModule,
+    IntakeSessionModule,
   ],
   controllers: [AppController],
   providers: [AppService],

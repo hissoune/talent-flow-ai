@@ -24,7 +24,7 @@ import { JwtAuthGuard } from './jwt-auth.guard.js';
           'JWT_ACCESS_SECRET',
         ),
         signOptions: {
-          expiresIn: '15m',
+          expiresIn: '100h',
         },
       }),
     }),
