@@ -195,7 +195,7 @@ private async generateAgentResponse(
     }));
 
   const response = await firstValueFrom(
-    this.httpService.post('http://localhost:4111/intake/respond', {
+    this.httpService.post('intake/respond', {
       context: {
         job: {
           title: job.title,
@@ -274,7 +274,7 @@ async extractJobBriefForRecruiter(
 
   const response = await firstValueFrom(
     this.httpService.post(
-      process.env.MASTRA_CUSTOM_URL!,
+      'api/workflows/extractJobBriefWorkflow/start-async',
       {
         inputData: {
           context: {

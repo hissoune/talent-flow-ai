@@ -8,6 +8,9 @@ import { AuthModule } from './auth/auth.module.js';
 import { UsersModule } from './users/users.module.js';
 import { JobsModule } from './jobs/jobs.module.js';
 import { IntakeSessionModule } from './intake-session/intake-session.module.js';
+import { JobBriefModule } from './job-brief/job-brief.module.js';
+import { CandidatesModule } from './candidates/candidates.module.js';
+import { RecruitmentRunsModule } from './recruitment-runs/recruitment-runs.module.js';
 
 @Module({
   imports: [
@@ -28,6 +31,9 @@ import { IntakeSessionModule } from './intake-session/intake-session.module.js';
     UsersModule,
     JobsModule,
     IntakeSessionModule,
+    JobBriefModule,
+    CandidatesModule,
+    RecruitmentRunsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
